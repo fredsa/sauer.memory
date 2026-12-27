@@ -10,27 +10,27 @@
 <body>
   <main>
     <section id="intro-screen" class="intro-screen" aria-label="Game options and board size">
-      <div class="options-panel">
-        <fieldset class="option-group">
+      <div class="intro-row">
+        <fieldset class="option-group intro-left">
           <legend>Version</legend>
           <div id="version-options" class="option-buttons"></div>
         </fieldset>
 
-        <fieldset class="option-group">
+        <fieldset class="option-group intro-right">
           <legend>Cards</legend>
           <div id="card-back-options" class="option-buttons"></div>
         </fieldset>
       </div>
 
-      <div class="start-content">
-        <div id="welcome-panel" class="welcome-panel">
+      <div class="intro-row">
+        <div id="welcome-panel" class="welcome-panel intro-left">
           <div class="welcome-image-box">
             <img id="welcome-image" alt="" hidden>
           </div>
           <h1 id="welcome-message" class="message"></h1>
         </div>
 
-        <fieldset class="option-group">
+        <fieldset class="option-group intro-right">
           <legend>Board Size</legend>
           <div id="scenario-grid" class="scenario-grid"></div>
         </fieldset>

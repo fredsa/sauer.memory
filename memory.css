@@ -9,11 +9,22 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
   margin: 0;
   padding: 16px;
   background-color: #ffeedd;
   font-family: sans-serif;
   text-align: center;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 .message {
@@ -28,16 +39,28 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 24px;
+  width: 100%;
+  max-width: 696px;
 }
 
-.options-panel {
+.intro-row {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 16px;
+  width: 100%;
+}
+
+.intro-left {
+  flex: 0 0 440px;
+}
+
+.intro-right {
+  flex: 0 0 240px;
 }
 
 .option-group {
+  min-width: 0;
   margin: 0;
   padding: 10px 12px 12px;
   border: 1px solid #ccbbaa;
@@ -89,20 +112,12 @@ body {
   border: 1px solid #bbaa99;
 }
 
-.start-content {
+.scenario-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 24px;
-}
-
-.scenario-grid {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
   gap: 10px;
-  align-items: center;
-  justify-items: center;
 }
 
 .scenario-button {
@@ -157,7 +172,6 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  width: min(400px, 100%);
 }
 
 .welcome-panel.ready {
@@ -269,6 +283,17 @@ body {
 
 .action-button:active {
   border-style: inset;
+}
+
+@media (max-width: 728px) {
+  .intro-row {
+    flex-wrap: wrap;
+  }
+
+  .intro-left,
+  .intro-right {
+    flex: 1 1 100%;
+  }
 }
 
 @media (max-width: 560px) {
