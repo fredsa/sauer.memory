@@ -598,6 +598,6 @@
 
   initIntroScreen();
   initGameControls();
-  updateScenarioButtonsState();
+  selectCardBack(CONFIG.cardBacks[0]);
   showScreen('intro');
 })();
