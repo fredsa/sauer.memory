@@ -20,6 +20,7 @@ body {
   margin: 0;
   font-size: 20px;
   font-weight: normal;
+  line-height: 1.2;
 }
 
 .intro-screen {
@@ -60,11 +61,13 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 6px;
+  width: 96px;
   padding: 6px;
   background-color: #fff8f0;
   border: 2px solid #ccbbaa;
   font: inherit;
   font-size: 14px;
+  line-height: 1.2;
   cursor: pointer;
 }
 
@@ -136,7 +139,19 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  width: min(400px, 100%);
   cursor: pointer;
+}
+
+.welcome-image-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 322px;
+}
+
+.welcome-panel .message {
+  min-height: 2.4em;
 }
 
 .welcome-panel img,
