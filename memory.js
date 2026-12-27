@@ -11,19 +11,19 @@
     ],
     versions: [
       {
-        id: 'sarah',
-        label: 'Sarah',
-        thumb: 'sarah.jpg',
-        parents: 'daveJenny',
-        welcomeImage: 'sarah intro.jpg',
-        welcomeWidth: 240,
-        welcomeHeight: 320,
-        welcomeAlt: 'Sarah',
-        welcomeMessage: "LET'S PLAY MEMORY SARAH !!",
-        welcomeSound: "jenny let's play memory sarah.wav",
-        winImage: 'dave jenny.jpg',
-        winAlt: 'Dave and Jenny',
-        winMessage: 'YOU WIN, SARAH !!!!!!!!!',
+        id: 'adam',
+        label: 'Adam',
+        thumb: 'adam.jpg',
+        parents: 'bradMisha',
+        welcomeImage: 'adam.jpg',
+        welcomeWidth: 120,
+        welcomeHeight: 120,
+        welcomeAlt: 'Adam',
+        welcomeMessage: "LET'S PLAY MEMORY ADAM !!",
+        welcomeSound: "rachel let's play memory.wav",
+        winImage: 'brad misha.jpg',
+        winAlt: 'Brad and Misha',
+        winMessage: 'YOU WIN, ADAM !!!!!!!!!',
       },
       {
         id: 'kelly',
@@ -41,23 +41,8 @@
         winMessage: 'YOU WIN, KELLY !!!!!!!!!',
       },
       {
-        id: 'adam',
-        label: 'Adam',
-        thumb: 'adam.jpg',
-        parents: 'bradMisha',
-        welcomeImage: 'adam.jpg',
-        welcomeWidth: 120,
-        welcomeHeight: 120,
-        welcomeAlt: 'Adam',
-        welcomeMessage: "LET'S PLAY MEMORY ADAM !!",
-        welcomeSound: "rachel let's play memory.wav",
-        winImage: 'brad misha.jpg',
-        winAlt: 'Brad and Misha',
-        winMessage: 'YOU WIN, ADAM !!!!!!!!!',
-      },
-      {
-        id: 'rachel',
-        label: 'Rachel',
+        id: 'rachael',
+        label: 'Rachael',
         thumb: 'rachel.jpg',
         parents: 'bradMisha',
         welcomeImage: 'rachel.jpg',
@@ -69,6 +54,21 @@
         winImage: 'brad misha.jpg',
         winAlt: 'Brad and Misha',
         winMessage: 'YOU WIN, RACHAEL !!!!!!!!!',
+      },
+      {
+        id: 'sarah',
+        label: 'Sarah',
+        thumb: 'sarah.jpg',
+        parents: 'daveJenny',
+        welcomeImage: 'sarah intro.jpg',
+        welcomeWidth: 240,
+        welcomeHeight: 320,
+        welcomeAlt: 'Sarah',
+        welcomeMessage: "LET'S PLAY MEMORY SARAH !!",
+        welcomeSound: "jenny let's play memory sarah.wav",
+        winImage: 'dave jenny.jpg',
+        winAlt: 'Dave and Jenny',
+        winMessage: 'YOU WIN, SARAH !!!!!!!!!',
       },
     ],
     youWinSounds: [
@@ -97,10 +97,10 @@
       {
         cards: [
           { name: 'Adam', image: 'adam.jpg', sound: 'adam.wav' },
-          { name: 'Rachel', image: 'rachel.jpg', sound: 'rachel adam.wav' },
+          { name: 'Rachael', image: 'rachel.jpg', sound: 'rachel adam.wav' },
         ],
         pairedImage: 'rachel adam.jpg',
-        pairedName: 'Rachel and Adam',
+        pairedName: 'Rachael and Adam',
       },
       {
         cards: [
@@ -222,7 +222,7 @@
   const cardBackButtons = new Map();
   const scenarioThumbs = [];
 
-  let selectedVersion = CONFIG.versions[0];
+  let selectedVersion = CONFIG.versions.find((v) => v.id === 'rachael');
   let selectedCardBack = CONFIG.cardBacks[0];
   let currentAudio = null;
   let firstFlippedCard = null;
