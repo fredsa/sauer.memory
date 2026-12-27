@@ -212,6 +212,7 @@
   const gameScreen = document.getElementById('game-screen');
   const gameBoard = document.getElementById('game-board');
   const matchedPairs = document.getElementById('matched-pairs');
+  const restartButton = document.getElementById('restart-button');
 
   const winScreen = document.getElementById('win-screen');
   const winImage = document.getElementById('win-image');
@@ -228,6 +229,7 @@
   let firstFlippedCard = null;
   let remainingPairs = 0;
   let isBusy = false;
+  let gameId = 0;
 
   function assetUrl(base, filename) {
     return base + encodeURIComponent(filename);
@@ -414,11 +416,18 @@
     }
   }
 
-  function initWinScreen() {
-    playAgainButton.addEventListener('click', () => {
-      showScreen('intro');
-      playClip(selectedVersion.welcomeSound);
-    });
+  function returnToIntro() {
+    gameId += 1;
+    stopCurrentAudio();
+    firstFlippedCard = null;
+    isBusy = false;
+    showScreen('intro');
+    playClip(selectedVersion.welcomeSound);
+  }
+
+  function initGameControls() {
+    restartButton.addEventListener('click', returnToIntro);
+    playAgainButton.addEventListener('click', returnToIntro);
   }
 
   function flipCard(card, faceUp) {
@@ -459,6 +468,7 @@
       return;
     }
 
+    const turnGameId = gameId;
     const firstCard = firstFlippedCard;
     firstFlippedCard = null;
     isBusy = true;
@@ -466,6 +476,7 @@
     try {
       if (card.pairId === firstCard.pairId) {
         await playClipAndWait(pickRandom(CONFIG.matchSounds));
+        if (turnGameId !== gameId) return;
         markCardMatched(firstCard);
         markCardMatched(card);
         addMatchedPairImage(card);
@@ -473,20 +484,25 @@
 
         if (remainingPairs === 0) {
           await playClipAndWait(pickRandom(CONFIG.youWinSounds));
+          if (turnGameId !== gameId) return;
           showScreen('win');
           playAgainButton.focus();
         }
       } else {
         await playClipAndWait(pickRandom(CONFIG.mismatchSounds));
+        if (turnGameId !== gameId) return;
         flipCard(firstCard, false);
         flipCard(card, false);
       }
     } finally {
-      isBusy = false;
+      if (turnGameId === gameId) {
+        isBusy = false;
+      }
     }
   }
 
   function startGame({ rows, cols }) {
+    gameId += 1;
     stopCurrentAudio();
     firstFlippedCard = null;
     isBusy = false;
@@ -548,7 +564,7 @@
   }
 
   initIntroScreen();
-  initWinScreen();
+  initGameControls();
   selectCardBack(selectedCardBack);
   selectVersion(selectedVersion, false);
   showScreen('intro');

@@ -38,14 +38,17 @@
     </section>
 
     <section id="game-screen" class="game-screen" aria-label="Memory game" hidden>
-      <div id="game-board" class="game-board"></div>
-      <div id="matched-pairs" class="matched-pairs" aria-label="Matched pairs"></div>
+      <div class="game-playfield">
+        <div id="game-board" class="game-board"></div>
+        <div id="matched-pairs" class="matched-pairs" aria-label="Matched pairs"></div>
+      </div>
+      <button id="restart-button" class="action-button" type="button">Restart</button>
     </section>
 
     <section id="win-screen" class="win-screen" aria-label="Game complete" hidden>
       <img id="win-image" width="120" height="120" alt="">
       <h2 id="win-message" class="message"></h2>
-      <button id="play-again-button" class="play-again-button" type="button">Play Again</button>
+      <button id="play-again-button" class="action-button" type="button">Play Again</button>
     </section>
   </main>
 </body>

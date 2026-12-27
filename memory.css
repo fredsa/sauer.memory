@@ -123,7 +123,7 @@ body {
 .option-button:focus-visible,
 .scenario-button:focus-visible,
 .card:focus-visible,
-.play-again-button:focus-visible {
+.action-button:focus-visible {
   outline: 2px solid #776655;
   outline-offset: 2px;
 }
@@ -167,6 +167,13 @@ body {
 }
 
 .game-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.game-playfield {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -227,7 +234,7 @@ body {
   margin-top: 24px;
 }
 
-.play-again-button {
+.action-button {
   padding: 10px 24px;
   font-size: 16px;
   background-color: #fff8f0;
@@ -235,11 +242,11 @@ body {
   cursor: pointer;
 }
 
-.play-again-button:hover {
+.action-button:hover {
   background-color: #ffffff;
 }
 
-.play-again-button:active {
+.action-button:active {
   border-style: inset;
 }
 
