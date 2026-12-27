@@ -1,0 +1,180 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background-color: #ffeedd;
+  font-family: sans-serif;
+  text-align: center;
+}
+
+.message {
+  margin: 0;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.intro-screen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 10px;
+  align-items: center;
+  justify-items: center;
+}
+
+.scenario-button {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 20px);
+  gap: 2px;
+  padding: 6px;
+  background-color: #fff8f0;
+  border: 2px groove #ccbbaa;
+  cursor: pointer;
+}
+
+.scenario-button:hover {
+  background-color: #ffffff;
+  border-color: #998877;
+}
+
+.scenario-button:focus-visible,
+.card:focus-visible,
+.play-again-button:focus-visible {
+  outline: 2px solid #776655;
+  outline-offset: 2px;
+}
+
+.scenario-button img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.welcome-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.welcome-panel img,
+.win-screen img,
+.card img,
+.matched-pairs img {
+  display: block;
+  box-sizing: content-box;
+  border-top: 1px solid #776655;
+  border-right: 1px solid #bbaa99;
+  border-left: 1px solid #998877;
+  border-bottom: 1px solid #ccbbaa;
+}
+
+.game-screen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), auto);
+  padding: 3px;
+}
+
+.card {
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 5px;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.card img {
+  width: 120px;
+  height: 120px;
+}
+
+.card.flipped {
+  cursor: default;
+}
+
+.card.matched {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.matched-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px;
+  padding: 8px 3px;
+}
+
+.matched-pairs:empty {
+  display: none;
+}
+
+.matched-pairs img {
+  width: 120px;
+  height: 120px;
+}
+
+.win-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.play-again-button {
+  padding: 10px 24px;
+  font-size: 16px;
+  background-color: #fff8f0;
+  border: 2px outset #ccbbaa;
+  cursor: pointer;
+}
+
+.play-again-button:hover {
+  background-color: #ffffff;
+}
+
+.play-again-button:active {
+  border-style: inset;
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 8px;
+  }
+
+  .card {
+    padding: 3px;
+  }
+
+  .card img {
+    width: min(120px, calc((100vw - 48px) / var(--cols, 4)));
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
