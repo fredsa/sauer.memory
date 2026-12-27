@@ -221,10 +221,11 @@
 
   const versionButtons = new Map();
   const cardBackButtons = new Map();
+  const scenarioButtons = [];
   const scenarioThumbs = [];
 
-  let selectedVersion = CONFIG.versions.find((v) => v.id === 'rachael');
-  let selectedCardBack = CONFIG.cardBacks[0];
+  let selectedVersion = null;
+  let selectedCardBack = null;
   let currentAudio = null;
   let firstFlippedCard = null;
   let remainingPairs = 0;
@@ -321,6 +322,13 @@
     winScreen.hidden = screen !== 'win';
   }
 
+  function updateScenarioButtonsState() {
+    const ready = Boolean(selectedVersion && selectedCardBack);
+    for (const button of scenarioButtons) {
+      button.disabled = !ready;
+    }
+  }
+
   function selectVersion(version, playWelcome) {
     selectedVersion = version;
 
@@ -332,11 +340,15 @@
     welcomeImage.width = version.welcomeWidth;
     welcomeImage.height = version.welcomeHeight;
     welcomeImage.alt = version.welcomeAlt;
+    welcomeImage.hidden = false;
     welcomeMessage.textContent = version.welcomeMessage;
+    welcomePanel.classList.add('ready');
 
     winImage.src = assetUrl(CONFIG.imagesBase, version.winImage);
     winImage.alt = version.winAlt;
     winMessage.textContent = version.winMessage;
+
+    updateScenarioButtonsState();
 
     if (playWelcome) {
       playClip(version.welcomeSound);
@@ -351,9 +363,15 @@
     }
 
     const url = getCardBackUrl();
+    for (const button of scenarioButtons) {
+      button.classList.add('has-card-back');
+    }
     for (const thumb of scenarioThumbs) {
       thumb.src = url;
+      thumb.hidden = false;
     }
+
+    updateScenarioButtonsState();
   }
 
   function createOptionButton(label, imageFilename) {
@@ -391,7 +409,9 @@
     }
 
     welcomePanel.addEventListener('click', () => {
-      playClip(selectedVersion.welcomeSound);
+      if (selectedVersion) {
+        playClip(selectedVersion.welcomeSound);
+      }
     });
 
     for (const size of CONFIG.boardSizes) {
@@ -403,15 +423,22 @@
       button.setAttribute('aria-label', `Play ${size.rows} by ${size.cols} game (${cardCount} cards)`);
 
       for (let i = 0; i < cardCount; i += 1) {
+        const cell = document.createElement('span');
+        cell.className = 'scenario-cell';
+
         const thumb = document.createElement('img');
         thumb.width = 20;
         thumb.height = 20;
         thumb.alt = '';
+        thumb.hidden = true;
         scenarioThumbs.push(thumb);
-        button.appendChild(thumb);
+
+        cell.appendChild(thumb);
+        button.appendChild(cell);
       }
 
       button.addEventListener('click', () => startGame(size));
+      scenarioButtons.push(button);
       scenarioGrid.appendChild(button);
     }
   }
@@ -422,7 +449,9 @@
     firstFlippedCard = null;
     isBusy = false;
     showScreen('intro');
-    playClip(selectedVersion.welcomeSound);
+    if (selectedVersion) {
+      playClip(selectedVersion.welcomeSound);
+    }
   }
 
   function initGameControls() {
@@ -502,6 +531,10 @@
   }
 
   function startGame({ rows, cols }) {
+    if (!selectedVersion || !selectedCardBack) {
+      return;
+    }
+
     gameId += 1;
     stopCurrentAudio();
     firstFlippedCard = null;
@@ -565,8 +598,6 @@
 
   initIntroScreen();
   initGameControls();
-  selectCardBack(selectedCardBack);
-  selectVersion(selectedVersion, false);
+  updateScenarioButtonsState();
   showScreen('intro');
-  playClip(selectedVersion.welcomeSound);
 })();
