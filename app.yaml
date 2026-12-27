@@ -1,0 +1,29 @@
+runtime: go127
+
+automatic_scaling:
+  min_instances: 0
+  max_instances: 1
+
+handlers:
+- url: /
+  static_files: index.html
+  upload: index\.html
+  secure: always
+
+- url: /(index\.html|memory\.css|memory\.js)
+  static_files: \1
+  upload: (index\.html|memory\.css|memory\.js)
+  secure: always
+
+- url: /images
+  static_dir: images
+  secure: always
+
+- url: /sounds
+  static_dir: sounds
+  secure: always
+
+- url: /.*
+  static_files: index.html
+  upload: index\.html
+  secure: always
