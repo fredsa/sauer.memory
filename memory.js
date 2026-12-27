@@ -212,7 +212,6 @@
   const gameScreen = document.getElementById('game-screen');
   const gameBoard = document.getElementById('game-board');
   const matchedPairs = document.getElementById('matched-pairs');
-  const restartButton = document.getElementById('restart-button');
 
   const winScreen = document.getElementById('win-screen');
   const winImage = document.getElementById('win-image');
@@ -455,7 +454,6 @@
   }
 
   function initGameControls() {
-    restartButton.addEventListener('click', returnToIntro);
     playAgainButton.addEventListener('click', returnToIntro);
   }
 

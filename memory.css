@@ -203,13 +203,6 @@ main {
 
 .game-screen {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.game-playfield {
-  display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
