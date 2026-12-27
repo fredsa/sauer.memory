@@ -4,24 +4,77 @@
   const CONFIG = {
     imagesBase: 'images/',
     soundsBase: 'sounds/',
-    cardBackImage: 'starfish.jpg',
     minFeedbackMs: 700,
-    welcome: {
-      image: 'kelly dave intro.jpg',
-      message: "LET'S PLAY MEMORY KELLY !!",
-      sounds: [
-        "sarah let's play memory.wav",
-        "rachel let's play memory.wav",
-      ],
-    },
-    youWin: {
-      image: 'dave jenny.jpg',
-      message: 'YOU WIN, KELLY !!!!!!!!!',
-      sounds: [
-        'jenny great job you got them all.wav',
-        'jenny yeah you did it all.wav',
-      ],
-    },
+    cardBacks: [
+      { id: 'starfish', label: 'Starfish', image: 'starfish.jpg' },
+      { id: 'sunflower', label: 'Sunflower', image: 'sunflower.jpg' },
+    ],
+    versions: [
+      {
+        id: 'sarah',
+        label: 'Sarah',
+        thumb: 'sarah.jpg',
+        parents: 'daveJenny',
+        welcomeImage: 'sarah intro.jpg',
+        welcomeWidth: 240,
+        welcomeHeight: 320,
+        welcomeAlt: 'Sarah',
+        welcomeMessage: "LET'S PLAY MEMORY SARAH !!",
+        welcomeSound: "jenny let's play memory sarah.wav",
+        winImage: 'dave jenny.jpg',
+        winAlt: 'Dave and Jenny',
+        winMessage: 'YOU WIN, SARAH !!!!!!!!!',
+      },
+      {
+        id: 'kelly',
+        label: 'Kelly',
+        thumb: 'kelly.jpg',
+        parents: 'daveJenny',
+        welcomeImage: 'kelly dave intro.jpg',
+        welcomeWidth: 240,
+        welcomeHeight: 268,
+        welcomeAlt: 'Kelly and Dave',
+        welcomeMessage: "LET'S PLAY MEMORY KELLY !!",
+        welcomeSound: "sarah let's play memory.wav",
+        winImage: 'dave jenny.jpg',
+        winAlt: 'Dave and Jenny',
+        winMessage: 'YOU WIN, KELLY !!!!!!!!!',
+      },
+      {
+        id: 'adam',
+        label: 'Adam',
+        thumb: 'adam.jpg',
+        parents: 'bradMisha',
+        welcomeImage: 'adam.jpg',
+        welcomeWidth: 120,
+        welcomeHeight: 120,
+        welcomeAlt: 'Adam',
+        welcomeMessage: "LET'S PLAY MEMORY ADAM !!",
+        welcomeSound: "rachel let's play memory.wav",
+        winImage: 'brad misha.jpg',
+        winAlt: 'Brad and Misha',
+        winMessage: 'YOU WIN, ADAM !!!!!!!!!',
+      },
+      {
+        id: 'rachel',
+        label: 'Rachel',
+        thumb: 'rachel.jpg',
+        parents: 'bradMisha',
+        welcomeImage: 'rachel.jpg',
+        welcomeWidth: 120,
+        welcomeHeight: 120,
+        welcomeAlt: 'Rachael',
+        welcomeMessage: "LET'S PLAY MEMORY RACHAEL !!",
+        welcomeSound: "rachel let's play memory.wav",
+        winImage: 'brad misha.jpg',
+        winAlt: 'Brad and Misha',
+        winMessage: 'YOU WIN, RACHAEL !!!!!!!!!',
+      },
+    ],
+    youWinSounds: [
+      'jenny great job you got them all.wav',
+      'jenny yeah you did it all.wav',
+    ],
     matchSounds: [
       'sarah alright!.wav',
       'rachel alright!.wav',
@@ -51,16 +104,40 @@
       },
       {
         cards: [
-          { name: 'Brad', image: 'brad.jpg', sound: 'brad uncle.wav' },
-          { name: 'Misha', image: 'misha.jpg', sound: 'misha ant.wav' },
+          {
+            name: 'Brad',
+            image: 'brad.jpg',
+            sound: 'brad uncle.wav',
+            parentSoundFor: 'bradMisha',
+            parentSound: 'brad dad.wav',
+          },
+          {
+            name: 'Misha',
+            image: 'misha.jpg',
+            sound: 'misha ant.wav',
+            parentSoundFor: 'bradMisha',
+            parentSound: 'misha mom.wav',
+          },
         ],
         pairedImage: 'brad misha.jpg',
         pairedName: 'Brad and Misha',
       },
       {
         cards: [
-          { name: 'Jenny', image: 'jenny.jpg', sound: 'jenny mommy.wav' },
-          { name: 'Dave', image: 'dave.jpg', sound: 'dave dad.wav' },
+          {
+            name: 'Jenny',
+            image: 'jenny.jpg',
+            sound: 'jenny ant.wav',
+            parentSoundFor: 'daveJenny',
+            parentSound: 'jenny mommy.wav',
+          },
+          {
+            name: 'Dave',
+            image: 'dave.jpg',
+            sound: 'dave uncle.wav',
+            parentSoundFor: 'daveJenny',
+            parentSound: 'dave dad.wav',
+          },
         ],
         pairedImage: 'dave jenny.jpg',
         pairedName: 'Dave and Jenny',
@@ -125,6 +202,8 @@
   };
 
   const introScreen = document.getElementById('intro-screen');
+  const versionOptions = document.getElementById('version-options');
+  const cardBackOptions = document.getElementById('card-back-options');
   const scenarioGrid = document.getElementById('scenario-grid');
   const welcomePanel = document.getElementById('welcome-panel');
   const welcomeImage = document.getElementById('welcome-image');
@@ -139,8 +218,12 @@
   const winMessage = document.getElementById('win-message');
   const playAgainButton = document.getElementById('play-again-button');
 
-  const cardBackUrl = assetUrl(CONFIG.imagesBase, CONFIG.cardBackImage);
+  const versionButtons = new Map();
+  const cardBackButtons = new Map();
+  const scenarioThumbs = [];
 
+  let selectedVersion = CONFIG.versions[0];
+  let selectedCardBack = CONFIG.cardBacks[0];
   let currentAudio = null;
   let firstFlippedCard = null;
   let remainingPairs = 0;
@@ -148,6 +231,17 @@
 
   function assetUrl(base, filename) {
     return base + encodeURIComponent(filename);
+  }
+
+  function getCardBackUrl() {
+    return assetUrl(CONFIG.imagesBase, selectedCardBack.image);
+  }
+
+  function getCardSound(side, version) {
+    if (side.parentSoundFor && side.parentSoundFor === version.parents) {
+      return side.parentSound;
+    }
+    return side.sound;
   }
 
   function pickRandom(items) {
@@ -225,11 +319,77 @@
     winScreen.hidden = screen !== 'win';
   }
 
+  function selectVersion(version, playWelcome) {
+    selectedVersion = version;
+
+    for (const [id, button] of versionButtons) {
+      button.setAttribute('aria-pressed', String(id === version.id));
+    }
+
+    welcomeImage.src = assetUrl(CONFIG.imagesBase, version.welcomeImage);
+    welcomeImage.width = version.welcomeWidth;
+    welcomeImage.height = version.welcomeHeight;
+    welcomeImage.alt = version.welcomeAlt;
+    welcomeMessage.textContent = version.welcomeMessage;
+
+    winImage.src = assetUrl(CONFIG.imagesBase, version.winImage);
+    winImage.alt = version.winAlt;
+    winMessage.textContent = version.winMessage;
+
+    if (playWelcome) {
+      playClip(version.welcomeSound);
+    }
+  }
+
+  function selectCardBack(cardBack) {
+    selectedCardBack = cardBack;
+
+    for (const [id, button] of cardBackButtons) {
+      button.setAttribute('aria-pressed', String(id === cardBack.id));
+    }
+
+    const url = getCardBackUrl();
+    for (const thumb of scenarioThumbs) {
+      thumb.src = url;
+    }
+  }
+
+  function createOptionButton(label, imageFilename) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'option-button';
+    button.setAttribute('aria-pressed', 'false');
+
+    const img = document.createElement('img');
+    img.src = assetUrl(CONFIG.imagesBase, imageFilename);
+    img.width = 60;
+    img.height = 60;
+    img.alt = '';
+
+    const text = document.createElement('span');
+    text.textContent = label;
+
+    button.append(img, text);
+    return button;
+  }
+
   function initIntroScreen() {
-    welcomeImage.src = assetUrl(CONFIG.imagesBase, CONFIG.welcome.image);
-    welcomeMessage.textContent = CONFIG.welcome.message;
+    for (const version of CONFIG.versions) {
+      const button = createOptionButton(version.label, version.thumb);
+      button.addEventListener('click', () => selectVersion(version, true));
+      versionButtons.set(version.id, button);
+      versionOptions.appendChild(button);
+    }
+
+    for (const cardBack of CONFIG.cardBacks) {
+      const button = createOptionButton(cardBack.label, cardBack.image);
+      button.addEventListener('click', () => selectCardBack(cardBack));
+      cardBackButtons.set(cardBack.id, button);
+      cardBackOptions.appendChild(button);
+    }
+
     welcomePanel.addEventListener('click', () => {
-      playClip(pickRandom(CONFIG.welcome.sounds));
+      playClip(selectedVersion.welcomeSound);
     });
 
     for (const size of CONFIG.boardSizes) {
@@ -242,10 +402,10 @@
 
       for (let i = 0; i < cardCount; i += 1) {
         const thumb = document.createElement('img');
-        thumb.src = cardBackUrl;
         thumb.width = 20;
         thumb.height = 20;
         thumb.alt = '';
+        scenarioThumbs.push(thumb);
         button.appendChild(thumb);
       }
 
@@ -255,17 +415,15 @@
   }
 
   function initWinScreen() {
-    winImage.src = assetUrl(CONFIG.imagesBase, CONFIG.youWin.image);
-    winMessage.textContent = CONFIG.youWin.message;
     playAgainButton.addEventListener('click', () => {
       showScreen('intro');
-      playClip(pickRandom(CONFIG.welcome.sounds));
+      playClip(selectedVersion.welcomeSound);
     });
   }
 
   function flipCard(card, faceUp) {
     card.flipped = faceUp;
-    card.img.src = faceUp ? assetUrl(CONFIG.imagesBase, card.image) : cardBackUrl;
+    card.img.src = faceUp ? assetUrl(CONFIG.imagesBase, card.image) : getCardBackUrl();
     card.img.alt = faceUp ? card.name : 'Face-down card';
     card.button.classList.toggle('flipped', faceUp);
     card.button.setAttribute('aria-label', faceUp ? card.name : 'Flip card');
@@ -314,7 +472,7 @@
         remainingPairs -= 1;
 
         if (remainingPairs === 0) {
-          await playClipAndWait(pickRandom(CONFIG.youWin.sounds));
+          await playClipAndWait(pickRandom(CONFIG.youWinSounds));
           showScreen('win');
           playAgainButton.focus();
         }
@@ -337,7 +495,7 @@
     remainingPairs = pairCount;
 
     const chosenPairs = shuffle(CONFIG.pairs).slice(0, pairCount);
-    const imagesToPreload = [];
+    const imagesToPreload = [selectedCardBack.image];
     const deck = [];
 
     chosenPairs.forEach((pair, pairId) => {
@@ -348,7 +506,7 @@
           pairId,
           name: side.name,
           image: side.image,
-          sound: side.sound,
+          sound: getCardSound(side, selectedVersion),
           pairedImage: pair.pairedImage,
           pairedName: pair.pairedName,
           flipped: false,
@@ -361,6 +519,7 @@
 
     preloadImages(imagesToPreload);
 
+    const cardBackUrl = getCardBackUrl();
     gameBoard.replaceChildren();
     matchedPairs.replaceChildren();
     gameBoard.style.setProperty('--cols', String(cols));
@@ -390,6 +549,8 @@
 
   initIntroScreen();
   initWinScreen();
+  selectCardBack(selectedCardBack);
+  selectVersion(selectedVersion, false);
   showScreen('intro');
-  playClip(pickRandom(CONFIG.welcome.sounds));
+  playClip(selectedVersion.welcomeSound);
 })();

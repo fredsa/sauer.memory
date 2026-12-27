@@ -24,6 +24,70 @@ body {
 
 .intro-screen {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.options-panel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.option-group {
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid #ccbbaa;
+}
+
+.option-group legend {
+  padding: 0 6px;
+  font-size: 14px;
+  color: #554433;
+}
+
+.option-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.option-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  background-color: #fff8f0;
+  border: 2px solid #ccbbaa;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.option-button:hover {
+  background-color: #ffffff;
+  border-color: #998877;
+}
+
+.option-button[aria-pressed="true"] {
+  background-color: #ffffff;
+  border-color: #776655;
+  font-weight: bold;
+}
+
+.option-button img {
+  display: block;
+  width: 60px;
+  height: 60px;
+  border: 1px solid #bbaa99;
+}
+
+.start-content {
+  display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
@@ -53,6 +117,7 @@ body {
   border-color: #998877;
 }
 
+.option-button:focus-visible,
 .scenario-button:focus-visible,
 .card:focus-visible,
 .play-again-button:focus-visible {
